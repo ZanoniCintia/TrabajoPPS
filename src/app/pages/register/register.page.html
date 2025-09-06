@@ -1,0 +1,37 @@
+<ion-content [fullscreen]="true" class="gradient">
+  <div class="center">
+    <div class="card">
+      <h1 class="title">Crear cuenta</h1>
+
+      <form [formGroup]="form" (ngSubmit)="submit()" novalidate class="form">
+        <ion-item class="field shadow" lines="none">
+          <ion-label position="stacked">Correo</ion-label>
+          <ion-input type="email" formControlName="email" inputmode="email" autocomplete="off" placeholder="tu@correo.com"></ion-input>
+        </ion-item>
+        <ion-text color="danger" *ngIf="f.email.touched && f.email.invalid" class="hint">
+          {{ f.email.errors?.['required'] ? 'El correo es obligatorio' : 'Formato de correo inválido' }}
+        </ion-text>
+
+        <ion-item class="field shadow" lines="none">
+          <ion-label position="stacked">Contraseña</ion-label>
+          <ion-input type="password" formControlName="password" autocomplete="off" placeholder="Mínimo 6 caracteres"></ion-input>
+        </ion-item>
+        <ion-text color="danger" *ngIf="f.password.touched && f.password.invalid" class="hint">
+          {{ f.password.errors?.['required'] ? 'La contraseña es obligatoria' : 'Mínimo 6 caracteres' }}
+        </ion-text>
+
+        <ion-button expand="block" type="submit" [disabled]="form.invalid || loading" class="primary-btn shadow">
+          {{ loading ? 'Creando…' : 'Registrarme' }}
+        </ion-button>
+
+        <div class="quick-grid">
+          <ion-button expand="block" fill="outline" class="shadow" (click)="quickAccess(quickUsers[0])">Acceso rápido 1</ion-button>
+          <ion-button expand="block" fill="outline" class="shadow" (click)="quickAccess(quickUsers[1])">Acceso rápido 2</ion-button>
+          <ion-button expand="block" fill="outline" class="shadow" (click)="quickAccess(quickUsers[2])">Acceso rápido 3</ion-button>
+        </div>
+
+        <ion-text [color]="msg.includes('Revisa') ? 'primary' : 'danger'" *ngIf="msg" class="hint">{{ msg }}</ion-text>
+      </form>
+    </div>
+  </div>
+</ion-content>

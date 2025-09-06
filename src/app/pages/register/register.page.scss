@@ -1,0 +1,6 @@
+@use '../login/login.page.scss' as *; /* reutiliza estilos del login */
+
+.title { margin-bottom: 12px; }
+.quick-grid { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 6px; }
+.hint { display: block; margin: 4px 6px 0; }
+@media (min-width: 420px) { .quick-grid { grid-template-columns: 1fr 1fr 1fr; } }

@@ -1,0 +1,105 @@
+/* Fondo celeste con degradé */
+.gradient {
+  --background: transparent;
+  background: linear-gradient(135deg, #cfeffc 0%, #b6e7fb 30%, #95dbfa 65%, #6ecaf7 100%);
+}
+
+/* Fuerza esquema claro incluso si el teléfono está en dark mode */
+:host {
+  color-scheme: light;
+}
+
+.center {
+  min-height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.card {
+  width: 100%;
+  max-width: 520px;
+  background: #fff;
+  border-radius: 22px;
+  padding: 24px 20px 28px;
+  box-shadow:
+    0 18px 40px rgba(0, 0, 0, 0.12),
+    0 4px 12px rgba(0, 0, 0, 0.06);
+  color: #0a2a42; /* color de texto por defecto dentro del card */
+}
+
+/* Título bien legible */
+.title {
+  text-align: center;
+  font-weight: 800;
+  color: #0a2a42;
+  margin: 4px 0 18px;
+  font-size: 26px;
+  letter-spacing: .2px;
+}
+
+.form { display: grid; gap: 14px; }
+
+/* Campos: bordes, sombras y colores del texto */
+.field {
+  --background: #ffffff;
+  --padding-start: 14px;
+  --inner-padding-end: 14px;
+  border-radius: 14px;
+  border: 1px solid #e9f3fb;
+}
+
+/* Etiquetas (ion-label) más oscuras y legibles */
+.field ion-label {
+  color: #0a2a42 !important;
+  font-weight: 600;
+  letter-spacing: .2px;
+}
+
+/* Texto del input y placeholder con alto contraste */
+.field ion-input {
+  --color: #0a2a42;                 /* color del texto ingresado */
+  --placeholder-color: #5b7a8a;     /* funciona en Ionic 7+ */
+  font-size: 16px;
+}
+
+/* Compatibilidad: estiliza placeholder del input nativo dentro de ion-input */
+.field ion-input::part(native)::placeholder {
+  color: #5b7a8a;
+  opacity: 1; /* evita que quede demasiado tenue en Android */
+}
+
+.shadow {
+  box-shadow:
+    0 10px 24px rgba(0, 0, 0, 0.10),
+    0 2px 6px rgba(0, 0, 0, 0.06);
+}
+
+/* Botón principal con contraste */
+.primary-btn {
+  --background: #0d5ea6;
+  --background-activated: #0b528f;
+  --background-focused: #0b528f;
+  --color: #ffffff;
+  height: 48px;
+  border-radius: 14px;
+  margin-top: 6px;
+}
+
+/* Botón outline con texto visible */
+.outline-btn {
+  --border-color: #0d9bd8;
+  --color: #0d5ea6;
+  height: 48px;
+  border-radius: 14px;
+  margin-top: 4px;
+}
+
+/* Mensaje de error centrado y visible */
+.error {
+  display: block;
+  text-align: center;
+  margin-top: 6px;
+  color: #c62828;
+}

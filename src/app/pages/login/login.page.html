@@ -1,0 +1,58 @@
+<ion-content [fullscreen]="true" class="gradient">
+  <div class="center">
+    <div class="card">
+      <h1 class="title">Iniciar sesión</h1>
+
+      <form (ngSubmit)="onSubmit()" #f="ngForm" autocomplete="off" class="form">
+        <ion-item class="field shadow" lines="none">
+          <ion-label position="stacked">Correo</ion-label>
+          <ion-input
+            type="email"
+            name="email"
+            [(ngModel)]="email"
+            required
+            inputmode="email"
+            autocomplete="off"
+            autocapitalize="none"
+            placeholder="tu@correo.com"
+            spellcheck="false">
+          </ion-input>
+        </ion-item>
+
+        <ion-item class="field shadow" lines="none">
+          <ion-label position="stacked">Contraseña</ion-label>
+          <ion-input
+            type="password"
+            name="password"
+            [(ngModel)]="password"
+            required
+            minlength="6"
+            autocomplete="off"
+            placeholder="Mínimo 6 caracteres">
+          </ion-input>
+        </ion-item>
+
+        <ion-button
+          expand="block"
+          type="submit"
+          [disabled]="f.invalid || loading"
+          class="primary-btn shadow">
+          {{ loading ? 'Ingresando…' : 'Ingresar' }}
+        </ion-button>
+
+        <ion-button
+          expand="block"
+          fill="outline"
+          (click)="accesoRapido()"
+          class="outline-btn shadow">
+          Acceso rápido
+        </ion-button>
+        <ion-button fill="clear" routerLink="/register">¿No tenés cuenta? Crear cuenta</ion-button>
+
+        <ion-text color="danger" *ngIf="errorMsg" class="error">
+          {{ errorMsg }}
+        </ion-text>
+      </form>
+    </div>
+  </div>
+</ion-content>
